@@ -3,7 +3,7 @@
    HIS RULE, 21 Sep 2026: "Everyone needs a profile still — the same as that
    kid that was kiting checks: his mind has value." (Frank Abagnale, played
    by Leonardo DiCaprio in Catch Me If You Can — the FBI ended up using what
-   he knew.) So every member has a page under their own name: the work, the
+   he knew.) So every member has a page under a sleuth number: the work, the
    reviews, the record. Nothing on it is hidden and nothing is deleted. The
    telephone and the exact position are never on it.
 -->
@@ -58,8 +58,8 @@ h2{font:800 21px var(--sans);margin:0 0 10px}
 <div class="wrap">
 <header class="sign"><a class="logo" href="/"><span class="bullet dark" style="--c:var(--yellow)">W</span>Wise <i>Sleuth</i></a><nav><a href="/"><span class="plate sm" style="--c:var(--green)"><svg class="pict"><use href="#i-sleuths"/></svg></span>Back to the sleuths</a><a class="go" href="/#need">Request a sleuth</a></nav></header>
 <div id="page"><p class="empty" style="padding:30px 0">Opening the profile&hellip;</p></div>
-<div class="why"><b>Why everyone here has a profile.</b> The kid who kited checks in <i>Catch Me If You Can</i> had a mind worth something, and in the end the FBI used it. A record under your own name &mdash; the work you delivered, what people said about it, as written &mdash; is how that value gets seen. Nothing on this page is hidden and nothing is deleted; the telephone and the exact position are never on it.</div>
-<footer>Run by <a href="https://gigapoo.com">Gigapoo</a> &mdash; the same rules on every site that carries it. Opinions, not advice, unless the seller holds a licence on file. <b>702-544-2002</b>.<br><span style="font-size:12px">Built 2026-09-21 &middot; wisesleuth profile-1a</span></footer>
+<div class="why"><b>Why everyone here has a profile.</b> The kid who kited checks in <i>Catch Me If You Can</i> had a mind worth something, and in the end the FBI used it. A record under your sleuth number &mdash; the work you delivered, what people said about it, as written &mdash; is how that value gets seen. Nothing on this page is hidden and nothing is deleted; no name, face, town or telephone is ever on it. Their minds have value. Their hands are dangerous.</div>
+<footer>Run by <a href="https://gigapoo.com">Gigapoo</a> &mdash; the same rules on every site that carries it. Opinions, not advice, unless the seller holds a licence on file.<br><span style="font-size:12px">Built 2026-09-21 &middot; wisesleuth profile-1a</span></footer>
 </div>
 <script>
 (function () {
@@ -76,8 +76,8 @@ h2{font:800 21px var(--sans);margin:0 0 10px}
     var s = d.seller, loc = s.location || {}, rec = d.record || {}, host = d.as_host || {};
     document.title = s.name + " — a profile on Wise Sleuth";
     var revs = (d.reviews || []).concat((host.reviews || []).map(function (r) { r.as_host = true; return r; })).sort(function (a, b) { return String(b.on).localeCompare(String(a.on)); });
-    page.innerHTML = '<div class="card"><div class="face">' + (s.photo ? '<img src="' + esc(s.photo) + '" alt="">' : esc(initials(s.name))) + '</div><div>'
-      + '<h1>' + esc(s.name) + '</h1><p class="loc">' + esc(loc.city || "") + (loc.country ? ', ' + esc(loc.country) : '') + (s.org ? ' &middot; ' + esc(s.org) : '') + '</p>'
+    page.innerHTML = '<div class="card"><div class="face">' + '#' + esc(String(s.id)) + '</div><div>'
+      + '<h1>Sleuth #' + esc(String(s.id)) + '</h1><p class="loc">anonymous</p>'
       + '<span class="ok' + (loc.stale ? ' stale' : '') + '">' + (loc.stale ? 'location not confirmed' : (loc.nomad ? 'on the move · location on' : 'verified by telephone')) + '</span>'
       + (s.credential ? '<span class="pill">' + esc(s.credential) + '</span>' : '<span class="pill">opinions, not advice</span>')
       + (s.since ? '<span class="pill">in the trade since ' + esc(s.since) + '</span>' : '')

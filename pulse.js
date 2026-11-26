@@ -1,10 +1,6 @@
 /* BUILT 2026-11-08 · pulse-1b — THE LIVE TAB ICON.
 
-   Mark, 8 Nov 2026, in his own words:
-     8K10Q        "i want a blue dot pulsing"
-     Warrant Wire "warrantwire i want a ww red pulse"
-     Wise Sleuth  "wise in brown for wisesleuth"
-     marknejmeh   "i want a changing color MN"
+   Wise Sleuth: "wise in brown".
 
    ⚠ WHAT IT IS. The tab icon moves. A dot that breathes like a recording
    light, or letters that change colour. The favicon is the only part of a site
