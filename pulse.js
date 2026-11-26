@@ -1,6 +1,6 @@
 /* BUILT 2026-11-08 · pulse-1b — THE LIVE TAB ICON.
 
-   Wise Sleuth: "wise in brown".
+   WiseSleuth: "wise in brown".
 
    ⚠ WHAT IT IS. The tab icon moves. A dot that breathes like a recording
    light, or letters that change colour. The favicon is the only part of a site
