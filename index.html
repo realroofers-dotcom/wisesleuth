@@ -73,6 +73,35 @@
 </section>
 
 <!-- ═══ THE FLASHING SIGN ═══ -->
+<!-- MANTRA + WAYS TO HELP (Mark 26 Nov 2026: "a mind collection site for everyone including those behind bars ... based on
+     'can you figure this out' i need your help" / "people can help in many ways, movie plots, cons, all types of things") -->
+<section class="doors" style="border:0">
+  <div style="background:#000;color:#fff;border-radius:10px;padding:18px 20px;margin:0 0 16px;font:700 clamp(22px,4.5vw,34px)/1.15 var(--sans)">Can you figure this out?<br><span style="color:var(--yellow)">I need your help.</span><div style="font:400 15px/1.4 var(--sans);color:#ddd;margin-top:8px">A mind collection site for everyone, including those behind bars.</div></div>
+  <div class="k">Ways to help &mdash; tap one</div>
+  <div class="qcards" id="helpcards" style="margin:0 0 18px">
+    <button class="q" data-topic="other" data-q="Give me a movie plot with a twist nobody sees coming."><span class="plate md dark" style="--c:var(--yellow)"><svg class="pict"><use href="#i-star"/></svg></span><b>Movie plots</b></button>
+    <button class="q" data-topic="other" data-q="How does this con work, and how do I spot it?"><span class="plate md" style="--c:var(--brown)"><svg class="pict"><use href="#i-steal"/></svg></span><b>Cons</b></button>
+    <button class="q" data-topic="company" data-q="Is this stock being rigged? How would it be done?"><span class="plate md" style="--c:#0a0a0a"><svg class="pict"><use href="#i-profitdown"/></svg></span><b>Stock schemes</b></button>
+    <button class="q" data-topic="other" data-q="Who did it? Here is what happened."><span class="plate md" style="--c:var(--red)"><svg class="pict"><use href="#i-look"/></svg></span><b>Who did it?</b></button>
+    <button class="q" data-topic="other" data-q="Read this old case. What did they miss?"><span class="plate md" style="--c:var(--grey)"><svg class="pict"><use href="#i-doc"/></svg></span><b>Cold cases</b></button>
+    <button class="q" data-topic="other" data-q="For a story: how would the heist be planned?"><span class="plate md" style="--c:var(--brown)"><svg class="pict"><use href="#i-tools"/></svg></span><b>Heist stories</b></button>
+    <button class="q" data-topic="other" data-q="Is this a scam?"><span class="plate md" style="--c:var(--red)"><svg class="pict"><use href="#i-trust"/></svg></span><b>Is it a scam?</b></button>
+    <button class="q" data-topic="other" data-q="Is this story true?"><span class="plate md" style="--c:var(--red)"><svg class="pict"><use href="#i-gaslight"/></svg></span><b>Is it true?</b></button>
+    <button class="q" data-topic="other" data-q="Finish the story. Here is how it starts."><span class="plate md" style="--c:var(--orange)"><svg class="pict"><use href="#i-pencil"/></svg></span><b>Finish the story</b></button>
+    <button class="q" data-topic="other" data-q="Can this invention be built? How?"><span class="plate md" style="--c:var(--blue)"><svg class="pict"><use href="#i-how"/></svg></span><b>Inventions</b></button>
+    <button class="q" data-topic="business" data-q="Will this idea sell?"><span class="plate md" style="--c:var(--green)"><svg class="pict"><use href="#i-dollar"/></svg></span><b>Will it sell?</b></button>
+    <button class="q" data-topic="business" data-q="Am I being ripped off?"><span class="plate md" style="--c:var(--green)"><svg class="pict"><use href="#i-card"/></svg></span><b>Ripped off?</b></button>
+    <button class="q" data-topic="group" data-q="Follow the money. Where did it go?"><span class="plate md" style="--c:var(--purple)"><svg class="pict"><use href="#i-network"/></svg></span><b>Follow the money</b></button>
+    <button class="q" data-topic="other" data-q="Who were my family, really?"><span class="plate md dark" style="--c:var(--lime)"><svg class="pict"><use href="#i-home"/></svg></span><b>Family mysteries</b></button>
+    <button class="q" data-topic="move" data-q="How do I start over?"><span class="plate md" style="--c:var(--blue)"><svg class="pict"><use href="#i-fork"/></svg></span><b>Starting over</b></button>
+    <button class="q" data-topic="other" data-q="How do I not get played?"><span class="plate md" style="--c:var(--brown)"><svg class="pict"><use href="#i-hard"/></svg></span><b>Street smarts</b></button>
+    <button class="q" data-topic="other" data-q="Write the hook for this song."><span class="plate md dark" style="--c:var(--yellow)"><svg class="pict"><use href="#i-star"/></svg></span><b>Song hooks</b></button>
+    <button class="q" data-topic="other" data-q="Crack this puzzle."><span class="plate md" style="--c:var(--purple)"><svg class="pict"><use href="#i-handsup"/></svg></span><b>Puzzles</b></button>
+    <button class="q" data-topic="work" data-q="Why did the deal go wrong?"><span class="plate md" style="--c:var(--green)"><svg class="pict"><use href="#i-boss"/></svg></span><b>Deals gone wrong</b></button>
+    <button class="q own" data-topic="other" data-q=""><span class="plate md" style="--c:var(--grey)"><svg class="pict"><use href="#i-pencil"/></svg></span><b>Your own idea</b></button>
+  </div>
+</section>
+
 <section class="doors" style="border:0">
 
   <button class="lookbar flash" id="lookbtn" type="button" aria-controls="look" aria-expanded="false">
@@ -188,11 +217,13 @@
   function fromHash() { if (location.hash === "#look") { open(true); } }
   window.addEventListener("hashchange", fromHash); fromHash();
   /* a picture opens Request a sleuth with the topic picked and the question in the line */
-  document.getElementById("cards").addEventListener("click", function (e) {
+  function ask(e) {
     var b = e.target.closest(".q"); if (!b) return;
     if (window.gigapoo && gigapoo.open) gigapoo.open("need", { topic: b.getAttribute("data-topic"), subject: b.getAttribute("data-q") });
     else location.hash = "need";
-  });
+  }
+  document.getElementById("cards").addEventListener("click", ask);
+  document.getElementById("helpcards").addEventListener("click", ask);   /* ways to help: same request form */
 })();
 </script>
 <!-- AdHotBox house ads (Mark 15 Nov 2026: 'adhotbox should be on every page') -->
